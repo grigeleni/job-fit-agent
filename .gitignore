@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Real job ads, labels and run logs stay on this machine: they name companies I applied to.
+evals/private/
+*.backup-*.xlsx
+.env
+.DS_Store
