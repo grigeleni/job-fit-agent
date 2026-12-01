@@ -45,18 +45,37 @@ It reports how often the fit level matches exactly or within one step, how often
 
 Latest results are in [evals/results.md](evals/results.md).
 
+## Monitoring in production
+
+Passing the evals once does not mean the agent keeps working. Every run, from the command line or the eval runner, writes one line to a private log (`~/.jobfit/runs.jsonl`): time, status, failure kind, duration, turns, tokens, the fit and decision, and, when I had already labelled the ad, whether the agent agreed with me. The ad, the company and the role are never logged.
+
+[`jobfit/monitor.py`](jobfit/monitor.py) turns the log into a daily page with checks and targets:
+
+| Check | Target |
+|---|---|
+| Runs that finish with a valid result | 95% or more |
+| Slowest 5% of runs | under 120 s |
+| Same apply or skip decision as mine, on ads the prompt was not tuned on | 80% or more |
+| Good jobs it would have skipped | 0 |
+| Apply rate close to mine (drift) | within 15 points |
+| Each scheduled job ran on time | daily |
+
+Failures are grouped by kind (timeout, login, rate limit, invalid output) because each needs a different fix. A source the monitor cannot reach shows as "No data", never as OK. The live page is [grigeleni.github.io/agent-monitor.html](https://grigeleni.github.io/agent-monitor.html).
+
 ## Run it
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python evals/run_evals.py --limit 5     # Claude Code backend, uses your Claude login
-.venv/bin/python -m pytest -q                      # offline tests for the guardrails and scoring
+.venv/bin/python -m pytest -q                      # offline tests for the guardrails, scoring and run log
+.venv/bin/python -m jobfit ad.txt                  # assess one ad on the Claude Code backend (logged)
+.venv/bin/python -m jobfit.monitor page.html       # build the monitoring page from the run log
 
 # API backend (pay per use)
 export ANTHROPIC_API_KEY=...
 .venv/bin/python evals/run_evals.py --backend api
-.venv/bin/python -m jobfit ad.txt                  # assess one ad, dry run
-.venv/bin/python -m jobfit ad.txt --write          # and add it to the tracker
+.venv/bin/python -m jobfit ad.txt --backend api    # assess one ad, dry run
+.venv/bin/python -m jobfit ad.txt --backend api --write   # and add it to the tracker
 ```
 
 The CV folder and tracker path are set with `JOBFIT_CV_DIR` and `JOBFIT_TRACKER`.

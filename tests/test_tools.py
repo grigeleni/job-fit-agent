@@ -81,3 +81,32 @@ def test_scoring():
     m = run_evals.score(cases, results)
     assert m["fit_exact"] == 33 and m["fit_within_one"] == 67
     assert m["decision_agreement"] == 67 and m["missed_good_jobs"] == 1
+
+
+def test_telemetry_logs_numbers_not_text(tmp_path, monkeypatch):
+    from jobfit import telemetry
+    log = tmp_path / "runs.jsonl"
+    monkeypatch.setattr(telemetry, "LOG", log)
+    fake = lambda ad: {"fit": "good", "decision": "apply", "requirements_met": ["a", "b"], "gaps": ["c"],
+                       "cv_variant": "main", "turns": 3, "meta": {"cost_usd": 0.1}}
+    telemetry.tracked(fake, "Secret Corp is hiring a PM", backend="test", source="cli",
+                      label={"fit": "medium", "decision": "apply"})
+    line = log.read_text()
+    assert "Secret Corp" not in line
+    import json
+    e = json.loads(line)
+    assert e["status"] == "ok" and e["agrees_decision"] is True and e["fit_distance"] == 1
+
+
+def test_telemetry_logs_failures_and_reraises(tmp_path, monkeypatch):
+    import json
+    import pytest
+    from jobfit import telemetry
+    log = tmp_path / "runs.jsonl"
+    monkeypatch.setattr(telemetry, "LOG", log)
+    def boom(ad):
+        raise RuntimeError("claude exited 1: rate limit reached")
+    with pytest.raises(RuntimeError):
+        telemetry.tracked(boom, "ad", backend="test", source="cli")
+    e = json.loads(log.read_text())
+    assert e["status"] == "error" and e["error_type"] == "rate_limit"

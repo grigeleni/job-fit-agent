@@ -88,4 +88,11 @@ def assess(ad_text: str, timeout: int = 600) -> dict:
         raise RuntimeError(f"No structured result. Claude said: {str(out.get('result'))[:300]}")
     if result.get("fit") not in tools.FIT_LEVELS or result.get("decision") not in ("apply", "skip"):
         raise RuntimeError(f"Invalid result: {result}")
-    return {**result, "actions": [], "turns": out.get("num_turns")}
+    usage = out.get("usage") or {}
+    meta = {
+        "input_tokens": sum(usage.get(k) or 0 for k in
+                            ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")) or None,
+        "output_tokens": usage.get("output_tokens"),
+        "cost_usd": out.get("total_cost_usd"),  # what the run would cost on the API; on a subscription nothing is billed
+    }
+    return {**result, "actions": [], "turns": out.get("num_turns"), "meta": meta}

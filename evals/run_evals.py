@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT.parent))
 import anthropic  # noqa: E402
 
 from jobfit import tools  # noqa: E402
-from jobfit import claude_code  # noqa: E402
+from jobfit import claude_code, telemetry  # noqa: E402
 from jobfit.agent import PROMPT_VERSION, assess  # noqa: E402
 import hashlib  # noqa: E402
 
@@ -116,10 +116,14 @@ def main():
                 continue
             print(f"[{i}/{len(cases)}] {c['id']} ...", flush=True)
             try:
+                label = {"fit": c.get("fit"), "decision": c.get("decision")}
                 if a.backend == "api":
-                    r = assess(c["ad"], tool_set=tools.EVAL_TOOLS)
+                    r = telemetry.tracked(assess, c["ad"], backend="api", source="eval", label=label,
+                                          extra={"split": split_of(c["id"]), "prompt_version": a.tag},
+                                          tool_set=tools.EVAL_TOOLS)
                 else:
-                    r = claude_code.assess(c["ad"])
+                    r = telemetry.tracked(claude_code.assess, c["ad"], backend="claude-code", source="eval", label=label,
+                                          extra={"split": split_of(c["id"]), "prompt_version": a.tag})
                 r["backend"] = a.backend
             except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as e:
                 sys.exit(f"Stopped: the API rejected the credentials, so no case was scored.\n{e}\n"
