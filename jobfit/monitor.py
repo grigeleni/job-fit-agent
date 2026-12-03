@@ -216,10 +216,10 @@ def render(s: dict, jobs: list[dict], now: dt.datetime) -> str:
 <title>Eleni Grigoriou · Agent monitoring</title>
 <meta name="description" content="How my job-fit agent performs in production: runs, failures, speed, agreement with my own decisions and scheduled job health.">
 <link rel="canonical" href="https://grigeleni.github.io/agent-monitor.html">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{{--text:#26324a;--muted:#667085;--line:#ebe4d7;--soft:#f5f1e8;--bg:#fbf8f2;--card:#fffdf9;--accent:#2B3A55;--rose:#c9677c;--powder:#A9C6EA}}
-*{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Karla,system-ui,sans-serif}}
+*{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif}}
 a{{color:var(--accent);text-decoration-color:var(--powder);text-underline-offset:3px}}
 .wrap{{max-width:900px;margin:0 auto;padding:0 20px}}
 .bar{{position:sticky;top:0;z-index:5;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}}
@@ -228,27 +228,27 @@ a{{color:var(--accent);text-decoration-color:var(--powder);text-underline-offset
 .bar .me img{{width:30px;height:30px;border-radius:50%;object-fit:cover}}
 .bar nav a{{color:var(--muted);font-size:.9rem;padding:6px 10px;border-radius:8px;text-decoration:none;white-space:nowrap}}
 .eyebrow{{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin:48px 0 8px}}
-h1{{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:2.2rem;line-height:1.15;margin:0 0 12px}}
-h2{{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.2rem;margin:0 0 12px}}
+h1{{font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;font-size:2.2rem;line-height:1.15;margin:0 0 12px}}
+h2{{font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;font-size:1.2rem;margin:0 0 12px}}
 .live{{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;margin:4px 0 22px}}
 .live i{{width:9px;height:9px;border-radius:50%;background:{dot};box-shadow:0 0 0 4px {dot}33}}
 .live span{{color:var(--muted)}}
 .tiles{{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}}
 .tile{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}}
 .tile small{{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}}
-.tile b{{display:block;font-family:Fraunces,Georgia,serif;font-size:1.8rem;font-weight:600;line-height:1.25;margin-top:4px}}
+.tile b{{display:block;font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:1.8rem;font-weight:600;line-height:1.25;margin-top:4px}}
 .tile span{{font-size:.8rem;color:var(--muted)}}
 .grid{{display:grid;grid-template-columns:1fr 1fr;gap:14px}} .grid>*{{min-width:0}} .card{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}} .full{{grid-column:1/-1}}
 svg{{display:block;width:100%;height:auto;max-height:200px;overflow:visible}}
 svg rect.ok{{fill:#86A9D6}} svg rect.err{{fill:#c9677c}} svg .b:hover rect.ok{{fill:#2B3A55}}
-svg text{{font:10px Karla,sans-serif;fill:var(--muted)}}
+svg text{{font:10px 'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;fill:var(--muted)}}
 .legend{{display:flex;gap:16px;font-size:.82rem;color:var(--muted);margin:0 0 10px}}
 .legend i{{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}}
 .mrow{{display:grid;grid-template-columns:90px 1fr 44px;gap:4px 10px;align-items:center;font-size:.9rem;margin-bottom:12px}}
 .mrow small{{grid-column:2/-1;color:var(--muted);font-size:.8rem}}
 .mtrack{{height:8px;border-radius:5px;background:#f1ece2}} .mtrack div{{height:100%;border-radius:5px;background:var(--accent)}} .mrow b{{text-align:right}}
 .duo{{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}}
-.duo b{{display:block;font-family:Fraunces,Georgia,serif;font-size:1.6rem;font-weight:600}} .duo span{{font-size:.82rem;color:var(--muted)}}
+.duo b{{display:block;font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:1.6rem;font-weight:600}} .duo span{{font-size:.82rem;color:var(--muted)}}
 table{{width:100%;border-collapse:collapse;font-size:.88rem}} th{{text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 8px 8px 0}}
 td{{padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top}}
 .pill{{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}}
